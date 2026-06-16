@@ -27,7 +27,7 @@ def rag(util_pct: float) -> str:
     return "green"
 
 
-def team_bandwidth(s: Session, week_of: date) -> list[dict]:
+def team_bandwidth(s: Session, week_of: date, viewer_id: str | None = None) -> list[dict]:
     week = monday_of(week_of)
     users = s.exec(select(User).where(User.is_active == True, User.on_team == True)).all()  # noqa: E712
 
@@ -43,6 +43,9 @@ def team_bandwidth(s: Session, week_of: date) -> list[dict]:
             h = hours_between(entry.start, entry.end)
             total_hours += h
             project = s.get(Project, entry.project_id)
+            # Hide private project names from non-owners
+            if project and project.visibility == "private" and project.created_by != viewer_id:
+                continue  # hours count but project name hidden from breakdown
             pname = project.name if project else "Unknown"
             by_project[pname] = by_project.get(pname, 0.0) + h
 

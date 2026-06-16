@@ -38,6 +38,9 @@ export default function TopNav() {
           <NavLink to="/leadership" className={linkClass}>
             Leadership Roll-up
           </NavLink>
+          <NavLink to="/projects" className={linkClass}>
+            Projects
+          </NavLink>
         </div>
       </div>
 

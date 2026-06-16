@@ -8,6 +8,7 @@ import LoginGate from "./components/LoginGate";
 import MyWeek from "./pages/MyWeek";
 import TeamBandwidth from "./pages/TeamBandwidth";
 import LeadershipRollup from "./pages/LeadershipRollup";
+import ProjectsPage from "./pages/ProjectsPage";
 
 function AppShell() {
   const { data, isLoading, isError } = useMe();
@@ -37,6 +38,7 @@ function AppShell() {
           <Route path="/" element={<MyWeek />} />
           <Route path="/team" element={<TeamBandwidth />} />
           <Route path="/leadership" element={<LeadershipRollup />} />
+          <Route path="/projects" element={<ProjectsPage />} />
         </Routes>
       </main>
     </div>

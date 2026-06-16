@@ -1,8 +1,9 @@
 import { useState, useEffect } from "react";
-import { X } from "lucide-react";
+import { X, Plus } from "lucide-react";
 import { useWeek } from "../context/WeekContext";
 import {
   useProjects,
+  useCreateProject,
   useCreateEntry,
   useUpdateEntry,
   useDeleteEntry,
@@ -40,12 +41,17 @@ export default function AddBlockModal({
   const createEntry = useCreateEntry();
   const updateEntry = useUpdateEntry();
   const deleteEntry = useDeleteEntry();
+  const createProject = useCreateProject();
 
   const [type, setType] = useState("meeting");
   const [title, setTitle] = useState("");
   const [projectId, setProjectId] = useState("");
   const [start, setStart] = useState("");
   const [end, setEnd] = useState("");
+  const [showNewProject, setShowNewProject] = useState(false);
+  const [newProjName, setNewProjName] = useState("");
+  const [newProjClient, setNewProjClient] = useState("");
+  const [newProjVisibility, setNewProjVisibility] = useState("public");
 
   // Reset form when modal opens
   useEffect(() => {
@@ -150,20 +156,87 @@ export default function AddBlockModal({
             <label className="block text-xs mb-1" style={{ color: "var(--muted)" }}>
               Project
             </label>
-            <select
-              value={projectId}
-              onChange={(e) => setProjectId(e.target.value)}
-              className="modal-input"
-            >
-              <option value="" disabled>
-                Select project
-              </option>
-              {projects?.map((p) => (
-                <option key={p.id} value={p.id}>
-                  {p.name}
-                </option>
-              ))}
-            </select>
+            {!showNewProject ? (
+              <div className="flex gap-2">
+                <select
+                  value={projectId}
+                  onChange={(e) => setProjectId(e.target.value)}
+                  className="modal-input flex-1"
+                >
+                  <option value="" disabled>
+                    Select project
+                  </option>
+                  {projects?.map((p) => (
+                    <option key={p.id} value={p.id}>
+                      {p.name}{p.visibility === "private" ? " 🔒" : ""}
+                    </option>
+                  ))}
+                </select>
+                <button
+                  type="button"
+                  onClick={() => setShowNewProject(true)}
+                  className="p-2 rounded hover:bg-[var(--panel2)]"
+                  title="New project"
+                >
+                  <Plus size={16} color="var(--accent)" />
+                </button>
+              </div>
+            ) : (
+              <div className="space-y-2 p-3 rounded-lg" style={{ background: "var(--panel2)" }}>
+                <input
+                  value={newProjName}
+                  onChange={(e) => setNewProjName(e.target.value)}
+                  placeholder="Project name"
+                  className="modal-input"
+                  autoFocus
+                />
+                <input
+                  value={newProjClient}
+                  onChange={(e) => setNewProjClient(e.target.value)}
+                  placeholder="Client (optional)"
+                  className="modal-input"
+                />
+                <select
+                  value={newProjVisibility}
+                  onChange={(e) => setNewProjVisibility(e.target.value)}
+                  className="modal-input"
+                >
+                  <option value="public">Public — visible to all</option>
+                  <option value="private">Private — only you</option>
+                </select>
+                <div className="flex gap-2">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      if (!newProjName.trim()) return;
+                      createProject.mutate(
+                        { name: newProjName, client: newProjClient, visibility: newProjVisibility },
+                        {
+                          onSuccess: (proj) => {
+                            setProjectId(proj.id);
+                            setShowNewProject(false);
+                            setNewProjName("");
+                            setNewProjClient("");
+                            setNewProjVisibility("public");
+                          },
+                        },
+                      );
+                    }}
+                    disabled={createProject.isPending || !newProjName.trim()}
+                    className="btn-primary text-xs py-1.5 px-3"
+                  >
+                    {createProject.isPending ? "Creating…" : "Create Project"}
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setShowNewProject(false)}
+                    className="btn-ghost text-xs py-1.5 px-3"
+                  >
+                    Cancel
+                  </button>
+                </div>
+              </div>
+            )}
           </div>
 
           {/* Start / End */}

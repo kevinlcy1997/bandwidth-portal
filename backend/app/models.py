@@ -30,6 +30,8 @@ class Project(SQLModel, table=True):
     name: str
     client: str = ""
     color: str = "#4f8cff"
+    visibility: str = "public"  # "public" | "private"
+    created_by: Optional[str] = Field(default=None, foreign_key="user.id")
     active: bool = True
 
 

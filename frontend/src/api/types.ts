@@ -10,6 +10,8 @@ export interface Project {
   name: string;
   client: string;
   color: string;
+  visibility: string;
+  created_by: string | null;
   active: boolean;
 }
 

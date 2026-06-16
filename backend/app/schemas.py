@@ -24,6 +24,15 @@ class ProjectCreate(BaseModel):
     name: str
     client: str = ""
     color: str = "#4f8cff"
+    visibility: str = "public"
+
+
+class ProjectUpdate(BaseModel):
+    name: Optional[str] = None
+    client: Optional[str] = None
+    color: Optional[str] = None
+    visibility: Optional[str] = None
+    active: Optional[bool] = None
 
 
 class CapacityPut(BaseModel):

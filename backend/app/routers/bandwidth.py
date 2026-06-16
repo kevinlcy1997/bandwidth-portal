@@ -16,10 +16,10 @@ router = APIRouter(prefix="/api/bandwidth", tags=["bandwidth"])
 @router.get("/team")
 def get_team_bandwidth(
     week_of: date = Query(...),
-    _user: User = Depends(get_current_user),
+    user: User = Depends(get_current_user),
     session: Session = Depends(get_session),
 ):
-    return team_bandwidth(session, week_of)
+    return team_bandwidth(session, week_of, viewer_id=user.id)
 
 
 @router.get("/rollup")
