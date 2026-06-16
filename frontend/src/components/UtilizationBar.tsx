@@ -27,13 +27,17 @@ export default function UtilizationBar({ row }: UtilizationBarProps) {
           <ChevronRight size={14} color="var(--muted)" />
         )}
 
-        {/* Name */}
-        <span
-          className="w-36 shrink-0 text-sm font-medium truncate"
-          style={{ color: "var(--text)" }}
-        >
-          {row.name}
-        </span>
+        {/* Name + Role */}
+        <div className="w-36 shrink-0 truncate">
+          <span className="text-sm font-medium" style={{ color: "var(--text)" }}>
+            {row.name}
+          </span>
+          {row.role && (
+            <span className="block text-xs" style={{ color: "var(--muted)" }}>
+              {row.role}
+            </span>
+          )}
+        </div>
 
         {/* Bar */}
         <div className="flex-1 flex items-center gap-3">

@@ -141,6 +141,7 @@ export function useLogout() {
   return useMutation({
     mutationFn: () => api.post("/auth/logout").then((r) => r.data),
     onSuccess: () => {
+      qc.setQueryData(["me"], null);
       qc.clear();
     },
   });

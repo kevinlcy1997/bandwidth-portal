@@ -64,8 +64,8 @@ export default function MyWeek() {
     return entries.map((e) => ({
       id: e.id,
       title: e.title,
-      start: new Date(e.start),
-      end: new Date(e.end),
+      start: new Date(e.start.endsWith("Z") ? e.start : e.start + "Z"),
+      end: new Date(e.end.endsWith("Z") ? e.end : e.end + "Z"),
       type: e.type,
       color: projectMap.get(e.project_id)?.color ?? "#7f8c9a",
       projectId: e.project_id,

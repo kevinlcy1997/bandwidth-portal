@@ -52,6 +52,7 @@ def team_bandwidth(s: Session, week_of: date) -> list[dict]:
         results.append({
             "user_id": user.id,
             "name": user.name,
+            "role": user.role,
             "committed_hours": round(total_hours, 2),
             "capacity_hours": cap,
             "utilization_pct": round(util_pct, 1),

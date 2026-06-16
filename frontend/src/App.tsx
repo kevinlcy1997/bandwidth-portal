@@ -10,7 +10,7 @@ import TeamBandwidth from "./pages/TeamBandwidth";
 import LeadershipRollup from "./pages/LeadershipRollup";
 
 function AppShell() {
-  const { isLoading, isError } = useMe();
+  const { data, isLoading, isError } = useMe();
 
   if (isLoading) {
     return (
@@ -25,7 +25,7 @@ function AppShell() {
     );
   }
 
-  if (isError) {
+  if (isError || !data) {
     return <LoginGate />;
   }
 
