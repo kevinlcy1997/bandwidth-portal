@@ -43,7 +43,7 @@ export default function AddBlockModal({
 
   const [type, setType] = useState("meeting");
   const [title, setTitle] = useState("");
-  const [projectId, setProjectId] = useState<number>(0);
+  const [projectId, setProjectId] = useState("");
   const [start, setStart] = useState("");
   const [end, setEnd] = useState("");
 
@@ -59,7 +59,7 @@ export default function AddBlockModal({
     } else {
       setType("meeting");
       setTitle("");
-      setProjectId(projects?.[0]?.id ?? 0);
+      setProjectId(projects?.[0]?.id ?? "");
       setStart(defaultStart ? dateToLocalInput(defaultStart) : "");
       setEnd(defaultEnd ? dateToLocalInput(defaultEnd) : "");
     }
@@ -152,10 +152,10 @@ export default function AddBlockModal({
             </label>
             <select
               value={projectId}
-              onChange={(e) => setProjectId(Number(e.target.value))}
+              onChange={(e) => setProjectId(e.target.value)}
               className="modal-input"
             >
-              <option value={0} disabled>
+              <option value="" disabled>
                 Select project
               </option>
               {projects?.map((p) => (

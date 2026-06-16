@@ -1,18 +1,18 @@
 export interface User {
-  id: number;
+  id: string;
   name: string;
   email: string;
   role: string;
 }
 
 export interface TeamListUser {
-  id: number;
+  id: string;
   name: string;
   role: string;
 }
 
 export interface Project {
-  id: number;
+  id: string;
   name: string;
   client: string;
   color: string;
@@ -20,9 +20,9 @@ export interface Project {
 }
 
 export interface Entry {
-  id: number;
-  user_id: number;
-  project_id: number;
+  id: string;
+  user_id: string;
+  project_id: string;
   type: string;
   title: string;
   start: string;
@@ -31,7 +31,7 @@ export interface Entry {
 }
 
 export interface EntryCreate {
-  project_id: number;
+  project_id: string;
   type: string;
   title: string;
   start: string;
@@ -39,28 +39,21 @@ export interface EntryCreate {
 }
 
 export interface EntryUpdate {
-  project_id?: number;
+  project_id?: string;
   type?: string;
   title?: string;
   start?: string;
   end?: string;
 }
 
-export interface ProjectBreakdown {
-  project_id: number;
-  project_name: string;
-  color: string;
-  hours: number;
-}
-
 export interface TeamBandwidthRow {
-  user_id: number;
+  user_id: string;
   name: string;
   committed_hours: number;
   capacity_hours: number;
   utilization_pct: number;
   rag: string;
-  by_project: ProjectBreakdown[];
+  by_project: Record<string, number>;
 }
 
 export interface RollupRow {

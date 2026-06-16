@@ -69,22 +69,22 @@ export default function UtilizationBar({ row }: UtilizationBarProps) {
       </button>
 
       {/* Expanded breakdown */}
-      {expanded && row.by_project.length > 0 && (
+      {expanded && Object.keys(row.by_project).length > 0 && (
         <div
           className="px-4 pb-3 pt-1 flex flex-wrap gap-2 border-t"
           style={{ borderColor: "var(--line)" }}
         >
-          {row.by_project.map((p) => (
+          {Object.entries(row.by_project).map(([name, hours]) => (
             <span
-              key={p.project_id}
+              key={name}
               className="inline-flex items-center gap-1.5 text-xs px-2 py-1 rounded"
               style={{ background: "var(--panel2)", color: "var(--text)" }}
             >
               <span
                 className="inline-block w-2 h-2 rounded-full"
-                style={{ backgroundColor: p.color }}
+                style={{ backgroundColor: "var(--accent)" }}
               />
-              {p.project_name}: {p.hours}h
+              {name}: {hours}h
             </span>
           ))}
         </div>

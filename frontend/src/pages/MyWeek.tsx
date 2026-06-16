@@ -24,13 +24,13 @@ const localizer = dateFnsLocalizer({
 
 // ── Calendar event shape ──
 interface CalendarEvent {
-  id: number;
+  id: string;
   title: string;
   start: Date;
   end: Date;
   type: string;
   color: string;
-  projectId: number;
+  projectId: string;
 }
 
 // ── Time boundaries for the visible grid ──
@@ -53,7 +53,7 @@ export default function MyWeek() {
 
   // Build a project lookup map
   const projectMap = useMemo(() => {
-    const m = new Map<number, Project>();
+    const m = new Map<string, Project>();
     projects?.forEach((p) => m.set(p.id, p));
     return m;
   }, [projects]);

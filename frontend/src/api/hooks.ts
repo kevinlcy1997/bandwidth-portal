@@ -88,7 +88,7 @@ export function useCreateEntry() {
 export function useUpdateEntry() {
   const qc = useQueryClient();
   return useMutation({
-    mutationFn: ({ id, data }: { id: number; data: EntryUpdate }) =>
+    mutationFn: ({ id, data }: { id: string; data: EntryUpdate }) =>
       api.patch<Entry>(`/api/entries/${id}`, data).then((r) => r.data),
     onSuccess: () => {
       qc.invalidateQueries({ queryKey: ["entries"] });
@@ -100,7 +100,7 @@ export function useUpdateEntry() {
 export function useDeleteEntry() {
   const qc = useQueryClient();
   return useMutation({
-    mutationFn: (id: number) =>
+    mutationFn: (id: string) =>
       api.delete(`/api/entries/${id}`).then((r) => r.data),
     onSuccess: () => {
       qc.invalidateQueries({ queryKey: ["entries"] });
@@ -123,7 +123,7 @@ export function useSetCapacity() {
 export function useSelectUser() {
   const qc = useQueryClient();
   return useMutation({
-    mutationFn: (userId: number) =>
+    mutationFn: (userId: string) =>
       api.post("/auth/select", { user_id: userId }).then((r) => r.data),
     onSuccess: () => {
       qc.invalidateQueries({ queryKey: ["me"] });
