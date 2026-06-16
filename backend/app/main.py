@@ -1,10 +1,24 @@
+from contextlib import asynccontextmanager
+
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
 from app.config import settings
 from app.routers import auth, bandwidth, capacity, entries, projects, users
 
-app = FastAPI(title="Bandwidth Portal API")
+
+@asynccontextmanager
+async def lifespan(application: FastAPI):
+    # On startup: create tables (idempotent) and seed
+    from app.db import init_db
+    from app.seed import seed
+
+    init_db()
+    seed()
+    yield
+
+
+app = FastAPI(title="Bandwidth Portal API", lifespan=lifespan)
 
 app.add_middleware(
     CORSMiddleware,

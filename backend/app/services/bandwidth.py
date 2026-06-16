@@ -81,15 +81,15 @@ def rollup_by_client(s: Session, week_of: date) -> dict:
         client_data[client_name]["hours"] += h
         client_data[client_name]["people"].add(entry.user_id)
 
-    clients = []
+    rows = []
     for name, data in client_data.items():
         share = (data["hours"] / total_hours * 100) if total_hours > 0 else 0.0
-        clients.append({
+        rows.append({
             "client": name,
             "hours": round(data["hours"], 2),
-            "people_count": len(data["people"]),
+            "people": len(data["people"]),
             "share_pct": round(share, 1),
         })
 
-    clients.sort(key=lambda c: c["hours"], reverse=True)
-    return {"week_of": str(week), "total_hours": round(total_hours, 2), "clients": clients}
+    rows.sort(key=lambda c: c["hours"], reverse=True)
+    return {"week_of": str(week), "total_hours": round(total_hours, 2), "rows": rows}

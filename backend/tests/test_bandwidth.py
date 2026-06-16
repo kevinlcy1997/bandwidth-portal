@@ -119,18 +119,18 @@ def test_rollup_by_client(session: Session):
 
     rollup = rollup_by_client(session, week)
     assert rollup["total_hours"] == 10.0
-    assert len(rollup["clients"]) == 2
+    assert len(rollup["rows"]) == 2
     # Sorted by hours desc: Acme(8) first, Globex(2) second
-    assert rollup["clients"][0]["client"] == "Acme"
-    assert rollup["clients"][0]["hours"] == 8.0
-    assert rollup["clients"][0]["people_count"] == 1
-    assert rollup["clients"][0]["share_pct"] == 80.0
-    assert rollup["clients"][1]["client"] == "Globex"
-    assert rollup["clients"][1]["hours"] == 2.0
+    assert rollup["rows"][0]["client"] == "Acme"
+    assert rollup["rows"][0]["hours"] == 8.0
+    assert rollup["rows"][0]["people"] == 1
+    assert rollup["rows"][0]["share_pct"] == 80.0
+    assert rollup["rows"][1]["client"] == "Globex"
+    assert rollup["rows"][1]["hours"] == 2.0
 
 
 def test_rollup_empty_week(session: Session):
     _seed(session)
     rollup = rollup_by_client(session, date(2026, 6, 15))
     assert rollup["total_hours"] == 0.0
-    assert rollup["clients"] == []
+    assert rollup["rows"] == []
