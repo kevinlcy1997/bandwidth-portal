@@ -12,6 +12,7 @@ class User(SQLModel, table=True):
     role: str = ""
     password_hash: Optional[str] = None
     is_active: bool = True
+    on_team: bool = False
     created_at: datetime = Field(default_factory=datetime.utcnow)
 
 

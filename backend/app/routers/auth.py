@@ -50,10 +50,14 @@ def auth_register(body: RegisterBody, response: Response, session: Session = Dep
     if existing:
         raise HTTPException(status_code=409, detail="Email already registered")
 
+    # First user to register is automatically on the team
+    is_first = session.exec(select(User)).first() is None
+
     user = User(
         name=body.name.strip(),
         email=body.email.strip().lower(),
         password_hash=_hash_password(body.password),
+        on_team=is_first,
     )
     session.add(user)
     session.commit()

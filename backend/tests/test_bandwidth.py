@@ -8,8 +8,8 @@ from app.services.bandwidth import capacity_for, rag, rollup_by_client, team_ban
 
 
 def _seed(session: Session):
-    u1 = User(id="u1", email="alice@test.com", name="Alice", is_active=True)
-    u2 = User(id="u2", email="bob@test.com", name="Bob", is_active=True)
+    u1 = User(id="u1", email="alice@test.com", name="Alice", is_active=True, on_team=True)
+    u2 = User(id="u2", email="bob@test.com", name="Bob", is_active=True, on_team=True)
     p1 = Project(id="p1", name="Alpha", client="Acme")
     p2 = Project(id="p2", name="Beta", client="Globex")
     session.add_all([u1, u2, p1, p2])

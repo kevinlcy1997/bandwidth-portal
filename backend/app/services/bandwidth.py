@@ -29,7 +29,7 @@ def rag(util_pct: float) -> str:
 
 def team_bandwidth(s: Session, week_of: date) -> list[dict]:
     week = monday_of(week_of)
-    users = s.exec(select(User).where(User.is_active == True)).all()  # noqa: E712
+    users = s.exec(select(User).where(User.is_active == True, User.on_team == True)).all()  # noqa: E712
 
     results = []
     for user in users:

@@ -1,15 +1,16 @@
 from fastapi import APIRouter, Depends, HTTPException
+from pydantic import BaseModel
 from sqlmodel import Session, select
 
 from app.db import get_session
 from app.deps import get_current_user
 from app.models import User
-from app.routers.auth import _hash_password
-from app.schemas import AddTeammateBody
 
 router = APIRouter(prefix="/api", tags=["users"])
 
-DEFAULT_PASSWORD = "changeme123"
+
+class AddToTeamBody(BaseModel):
+    user_id: str
 
 
 @router.get("/users")
@@ -21,29 +22,33 @@ def list_users(
     return users
 
 
-@router.post("/users", status_code=201)
-def add_teammate(
-    body: AddTeammateBody,
+@router.get("/team/available")
+def list_available_users(
     _user: User = Depends(get_current_user),
     session: Session = Depends(get_session),
 ):
-    if not body.name.strip():
-        raise HTTPException(status_code=422, detail="Name must not be empty")
+    """Users registered but not yet on the team."""
+    users = session.exec(
+        select(User).where(User.is_active == True, User.on_team == False)  # noqa: E712
+    ).all()
+    return [{"id": u.id, "name": u.name, "email": u.email, "role": u.role} for u in users]
 
-    existing = session.exec(select(User).where(User.email == body.email.strip().lower())).first()
-    if existing:
-        raise HTTPException(status_code=409, detail="Email already registered")
 
-    teammate = User(
-        name=body.name.strip(),
-        email=body.email.strip().lower(),
-        role=body.role.strip(),
-        password_hash=_hash_password(DEFAULT_PASSWORD),
-    )
-    session.add(teammate)
+@router.post("/team/add")
+def add_to_team(
+    body: AddToTeamBody,
+    _user: User = Depends(get_current_user),
+    session: Session = Depends(get_session),
+):
+    """Add a registered user to the team."""
+    user = session.get(User, body.user_id)
+    if not user or not user.is_active:
+        raise HTTPException(status_code=404, detail="User not found")
+    user.on_team = True
+    session.add(user)
     session.commit()
-    session.refresh(teammate)
-    return {"id": teammate.id, "name": teammate.name, "email": teammate.email, "role": teammate.role}
+    session.refresh(user)
+    return {"id": user.id, "name": user.name, "email": user.email, "role": user.role, "on_team": True}
 
 
 @router.get("/me")

@@ -114,13 +114,20 @@ export function useSetCapacity() {
   });
 }
 
-export function useAddTeammate() {
+export function useAvailableUsers() {
+  return useQuery<{ id: string; name: string; email: string; role: string }[]>({
+    queryKey: ["team", "available"],
+    queryFn: () => api.get("/api/team/available").then((r) => r.data),
+  });
+}
+
+export function useAddToTeam() {
   const qc = useQueryClient();
   return useMutation({
-    mutationFn: (data: { name: string; email: string; role: string }) =>
-      api.post("/api/users", data).then((r) => r.data),
+    mutationFn: (userId: string) =>
+      api.post("/api/team/add", { user_id: userId }).then((r) => r.data),
     onSuccess: () => {
-      qc.invalidateQueries({ queryKey: ["users"] });
+      qc.invalidateQueries({ queryKey: ["team", "available"] });
       qc.invalidateQueries({ queryKey: ["bandwidth"] });
     },
   });
