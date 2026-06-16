@@ -1,0 +1,96 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Team Bandwidth Portal — Mockup</title><style>
+:root{--bg:#0f1216;--panel:#171b21;--p2:#1e242c;--line:#2a313b;--txt:#e7ecf2;--mut:#94a1b2;--acc:#4f8cff;--green:#2ecc71;--amber:#f1c40f;--red:#e74c3c}
+*{box-sizing:border-box}body{margin:0;font-family:Arial,Helvetica,sans-serif;background:var(--bg);color:var(--txt);font-size:14px}
+header{display:flex;align-items:center;gap:16px;padding:13px 22px;background:var(--panel);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:10}
+.logo{font-weight:bold;font-size:17px}.logo span{color:var(--acc)}
+nav{display:flex;gap:6px;margin-left:8px}nav button{background:none;border:none;color:var(--mut);padding:8px 14px;border-radius:8px;cursor:pointer;font-size:14px}
+nav button.active{background:var(--p2);color:var(--txt)}nav button:hover{color:var(--txt)}
+.wknav{margin-left:auto;display:flex;align-items:center;gap:10px}.wknav button{background:var(--p2);border:1px solid var(--line);color:var(--txt);width:30px;height:30px;border-radius:8px;cursor:pointer}
+.wk{color:var(--mut);min-width:150px;text-align:center}
+main{padding:22px;max-width:1180px;margin:0 auto}h2{margin:0 0 4px;font-size:20px}.sub{color:var(--mut);margin:0 0 18px}
+.view{display:none}.view.active{display:block}
+.meter{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin-bottom:18px;display:flex;align-items:center;gap:18px}
+.pct{font-size:22px;font-weight:bold;min-width:160px}.pct small{font-size:13px;color:var(--mut);font-weight:normal}
+.bar{flex:1;height:14px;background:var(--p2);border-radius:8px;overflow:hidden}.bar>i{display:block;height:100%;transition:width .35s}
+.cal{display:grid;grid-template-columns:54px repeat(5,1fr);background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.hc{padding:10px 8px;text-align:center;font-weight:bold;border-bottom:1px solid var(--line);border-left:1px solid var(--line);background:var(--p2)}.hc.cn{border-left:none}
+.tc{color:var(--mut);font-size:11px;text-align:right;padding:6px 8px;border-bottom:1px solid var(--line)}
+.slot{border-left:1px solid var(--line);border-bottom:1px solid var(--line);min-height:46px;position:relative;cursor:pointer}.slot:hover{background:#202732}
+.blk{position:absolute;left:3px;right:3px;border-radius:6px;padding:4px 6px;font-size:11px;color:#0b0e12;overflow:hidden;line-height:1.2}.blk .t{font-weight:bold}
+.blk.task{background-image:repeating-linear-gradient(45deg,rgba(255,255,255,.22) 0 6px,transparent 6px 12px)}
+.legend{display:flex;gap:16px;margin:14px 2px;color:var(--mut);flex-wrap:wrap}.legend span{display:flex;align-items:center;gap:6px}
+.dot{width:11px;height:11px;border-radius:3px;display:inline-block}
+.trow{display:flex;align-items:center;gap:14px;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 16px;margin-bottom:10px;cursor:pointer}.trow:hover{border-color:var(--acc)}
+.who{min-width:150px;font-weight:bold}.who small{display:block;color:var(--mut);font-weight:normal;font-size:12px}
+.tbar{flex:1;height:20px;background:var(--p2);border-radius:6px;overflow:hidden}.tbar>i{display:block;height:100%}
+.tval{min-width:118px;text-align:right;font-variant-numeric:tabular-nums}.tval b{font-size:15px}
+.chip{font-size:11px;padding:2px 8px;border-radius:20px;margin-left:8px;color:#0b0e12;font-weight:bold}
+.detail{display:none;padding:4px 16px 14px 178px}.detail.open{display:block}.pill{display:inline-block;background:var(--p2);border:1px solid var(--line);border-radius:20px;padding:4px 10px;margin:3px 5px 0 0;font-size:12px}
+table{width:100%;border-collapse:collapse;background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+th,td{padding:12px 14px;text-align:left;border-bottom:1px solid var(--line)}th{background:var(--p2);color:var(--mut);font-size:12px;text-transform:uppercase;letter-spacing:.4px}
+.mb{height:8px;background:var(--p2);border-radius:5px;overflow:hidden;margin-top:5px}.mb>i{display:block;height:100%}
+.summary{display:flex;gap:14px;margin-bottom:16px;flex-wrap:wrap}.scard{flex:1;min-width:160px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.scard .n{font-size:26px;font-weight:bold}.scard .l{color:var(--mut);font-size:12px;margin-top:2px}
+.btn{background:var(--acc);border:none;color:#fff;padding:9px 16px;border-radius:8px;cursor:pointer;font-size:13px}.btn.g{background:var(--p2);border:1px solid var(--line);color:var(--txt)}
+.ract{display:flex;justify-content:flex-end;margin-bottom:12px}.note{margin-top:24px;color:var(--mut);font-size:12px;border-top:1px dashed var(--line);padding-top:12px}
+.mbg{display:none;position:fixed;inset:0;background:rgba(0,0,0,.55);align-items:center;justify-content:center;z-index:50}.mbg.open{display:flex}
+.modal{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px;width:330px}.modal h3{margin:0 0 8px}
+.modal label{display:block;color:var(--mut);font-size:12px;margin:10px 0 4px}.modal input,.modal select{width:100%;padding:8px 10px;background:var(--p2);border:1px solid var(--line);border-radius:8px;color:var(--txt)}
+.modal .act{display:flex;gap:8px;justify-content:flex-end;margin-top:18px}
+</style></head><body>
+<header><div class="logo">Band<span>width</span> · <span style="color:var(--mut);font-weight:normal">Team Pipeline Portal</span></div>
+<nav><button data-v="week" class="active">My Week</button><button data-v="team">Team Bandwidth</button><button data-v="lead">Leadership Roll-up</button></nav>
+<div class="wknav"><button onclick="shiftWk(-1)">◀</button><span class="wk" id="wkLabel">Week of 16 Jun 2026</span><button onclick="shiftWk(1)">▶</button></div></header>
+<main>
+<section class="view active" id="v-week"><h2>My Week — Kevin Lam</h2><p class="sub">Click any slot to add a meeting or task estimate. Your bandwidth meter updates instantly.</p>
+<div class="meter"><div class="pct" id="mPct">—</div><div class="bar"><i id="mBar"></i></div><div style="min-width:150px;text-align:right;color:var(--mut)"><b id="mHrs" style="color:var(--txt);font-size:16px"></b> / 40h capacity</div></div>
+<div class="cal" id="cal"></div>
+<div class="legend" id="legend"></div></section>
+<section class="view" id="v-team"><h2>Team Bandwidth</h2><p class="sub">Who's stretched, who's free — click a person to see their blocks.</p><div id="teamRows"></div></section>
+<section class="view" id="v-lead"><h2>Leadership Roll-up</h2><p class="sub">Committed hours grouped by client — the view for leadership updates.</p>
+<div class="summary"><div class="scard"><div class="n" id="sUsed"></div><div class="l">Committed this week</div></div><div class="scard"><div class="n">240h</div><div class="l">Total capacity (6×40h)</div></div><div class="scard"><div class="n" id="sUtil"></div><div class="l">Overall utilization</div></div><div class="scard"><div class="n" id="sRed" style="color:var(--red)"></div><div class="l">People over capacity</div></div></div>
+<div class="ract"><button class="btn g" onclick="exportCSV()">⬇ Export CSV</button></div>
+<table><thead><tr><th>Client / Engagement</th><th>Committed hours</th><th>People</th><th style="width:200px">Share of team time</th></tr></thead><tbody id="leadBody"></tbody></table>
+<div class="note">Mockup with sample data · visual only. “Realtime” = dashboard re-fetches on open/focus; saving updates immediately. No backend wired here.</div></section>
+</main>
+<div class="mbg" id="mbg"><div class="modal"><h3>Add block</h3>
+<label>Type</label><select id="fType"><option value="meeting">Meeting</option><option value="task">Task estimate</option></select>
+<label>Title</label><input id="fTitle" placeholder="e.g. Swire architecture review">
+<label>Project</label><select id="fProj"></select>
+<label>Hours</label><input id="fHours" type="number" value="1" min="0.5" step="0.5">
+<div class="act"><button class="btn g" onclick="closeM()">Cancel</button><button class="btn" onclick="saveBlk()">Add</button></div></div></div>
+<script>
+const PROJ={swire:'#4f8cff',mitsu:'#e67e22',generali:'#9b59b6',cic:'#1abc9c',internal:'#7f8c9a'};
+const PNAME={swire:'Swire PMP',mitsu:'Mitsubishi News',generali:'Generali ARO',cic:'CIC Feasibility',internal:'Internal'};
+const DAYS=['Mon','Tue','Wed','Thu','Fri'],HRS=[9,10,11,12,13,14,15,16,17],CAP=40;
+let my=[{d:0,h:9,len:2,type:'meeting',title:'Swire Q&A',proj:'swire'},{d:0,h:14,len:3,type:'task',title:'OPEX model build',proj:'swire'},{d:1,h:10,len:1,type:'meeting',title:'Mitsubishi sync',proj:'mitsu'},{d:1,h:11,len:3,type:'task',title:'Token cost analysis',proj:'mitsu'},{d:2,h:9,len:2,type:'meeting',title:'Generali RFP review',proj:'generali'},{d:2,h:14,len:3,type:'task',title:'RFP mapping draft',proj:'generali'},{d:3,h:10,len:2,type:'meeting',title:'CIC use-case call',proj:'cic'},{d:3,h:14,len:2,type:'task',title:'Feasibility deck',proj:'cic'},{d:4,h:9,len:1,type:'meeting',title:'Team standup',proj:'internal'},{d:4,h:11,len:3,type:'task',title:'Swire architecture',proj:'swire'},{d:4,h:15,len:2,type:'task',title:'AIPIL RAG eval',proj:'internal'}];
+const TEAM=[{name:'Kevin Lam',role:'SC2',self:true},{name:'Adrian Wong',role:'SC1',mix:{swire:18,cic:14,internal:14}},{name:'Crystal Hui',role:'SC2',mix:{cic:20,generali:12,internal:6}},{name:'Derrick Pang',role:'C',mix:{mitsu:16,internal:8}},{name:'Caius Chun',role:'SC1',mix:{swire:22,generali:16,internal:6}},{name:'Phoebe Ng',role:'C',mix:{mitsu:10,cic:8,internal:6}}];
+function col(p){return PROJ[p]}
+function band(p){return p>100?'var(--red)':p>=80?'var(--amber)':'var(--green)'}
+function myHours(){return my.reduce((s,b)=>s+b.len,0)}
+function myMix(){let m={};my.forEach(b=>m[b.proj]=(m[b.proj]||0)+b.len);return m}
+function memberHrs(t){return t.self?myHours():Object.values(t.mix).reduce((a,b)=>a+b,0)}
+function memberMix(t){return t.self?myMix():t.mix}
+// legend
+document.getElementById('legend').innerHTML=Object.keys(PNAME).map(k=>`<span><i class="dot" style="background:${PROJ[k]}"></i>${PNAME[k]}</span>`).join('')+`<span style="margin-left:14px"><i class="dot" style="background:#888"></i>solid = meeting</span><span><i class="dot" style="background:#888;background-image:repeating-linear-gradient(45deg,rgba(255,255,255,.5) 0 4px,transparent 4px 8px)"></i>hatched = task</span>`;
+document.getElementById('fProj').innerHTML=Object.keys(PNAME).map(k=>`<option value="${k}">${PNAME[k]}</option>`).join('');
+// calendar
+function renderCal(){let h='<div class="hc cn"></div>'+DAYS.map(d=>`<div class="hc">${d}</div>`).join('');HRS.forEach(hr=>{h+=`<div class="tc">${hr}:00</div>`;for(let d=0;d<5;d++){h+=`<div class="slot" data-d="${d}" data-h="${hr}" onclick="openM(${d},${hr})">`;my.filter(b=>b.d===d&&b.h===hr).forEach(b=>{h+=`<div class="blk ${b.type}" style="background:${col(b.proj)};height:${b.len*46-6}px"><div class="t">${b.title}</div>${b.len}h</div>`});h+='</div>'}});document.getElementById('cal').innerHTML=h;updMeter()}
+function updMeter(){let hh=myHours(),p=Math.round(hh/CAP*100);document.getElementById('mPct').innerHTML=p+'% <small>committed</small>';document.getElementById('mBar').style.width=Math.min(p,100)+'%';document.getElementById('mBar').style.background=band(p);document.getElementById('mHrs').textContent=hh+'h'}
+// team
+function renderTeam(){let rows=TEAM.map((t,i)=>{let hh=memberHrs(t),p=Math.round(hh/CAP*100),mix=memberMix(t);let pills=Object.entries(mix).map(([k,v])=>`<span class="pill"><i class="dot" style="background:${PROJ[k]};margin-right:5px"></i>${PNAME[k]} · ${v}h</span>`).join('');return `<div class="trow" onclick="tog(${i})"><div class="who">${t.name}<small>${t.role}</small></div><div class="tbar"><i style="width:${Math.min(p,100)}%;background:${band(p)}"></i></div><div class="tval"><b>${hh}h</b> / 40h<span class="chip" style="background:${band(p)}">${p}%</span></div></div><div class="detail" id="det${i}">${pills}</div>`}).join('');document.getElementById('teamRows').innerHTML=rows}
+function tog(i){document.getElementById('det'+i).classList.toggle('open')}
+// leadership
+function renderLead(){let tot={},all=0;TEAM.forEach(t=>{let mix=memberMix(t);Object.entries(mix).forEach(([k,v])=>{tot[k]=(tot[k]||0)+v;all+=v})});let pc={};TEAM.forEach(t=>{let mix=memberMix(t);Object.keys(mix).forEach(k=>{pc[k]=pc[k]||new Set();pc[k].add(t.name)})});
+let body=Object.entries(tot).sort((a,b)=>b[1]-a[1]).map(([k,v])=>{let sh=Math.round(v/all*100);return `<tr><td><i class="dot" style="background:${PROJ[k]};margin-right:8px"></i>${PNAME[k]}</td><td><b>${v}h</b></td><td>${pc[k].size}</td><td>${sh}%<div class="mb"><i style="width:${sh}%;background:${PROJ[k]}"></i></div></td></tr>`}).join('');document.getElementById('leadBody').innerHTML=body;
+let red=TEAM.filter(t=>memberHrs(t)/CAP>1).length;document.getElementById('sUsed').textContent=all+'h';document.getElementById('sUtil').textContent=Math.round(all/(TEAM.length*CAP)*100)+'%';document.getElementById('sRed').textContent=red}
+function exportCSV(){let tot={};TEAM.forEach(t=>{let mix=memberMix(t);Object.entries(mix).forEach(([k,v])=>tot[k]=(tot[k]||0)+v)});let csv='Client,Committed Hours\n'+Object.entries(tot).map(([k,v])=>`${PNAME[k]},${v}`).join('\n');let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='bandwidth_week.csv';a.click()}
+// modal
+let curD,curH;function openM(d,h){curD=d;curH=h;document.getElementById('mbg').classList.add('open')}
+function closeM(){document.getElementById('mbg').classList.remove('open')}
+function saveBlk(){my.push({d:curD,h:curH,len:parseFloat(document.getElementById('fHours').value)||1,type:document.getElementById('fType').value,title:document.getElementById('fTitle').value||'Untitled',proj:document.getElementById('fProj').value});closeM();document.getElementById('fTitle').value='';renderCal();renderTeam();renderLead()}
+// nav
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{document.querySelectorAll('nav button').forEach(x=>x.classList.remove('active'));b.classList.add('active');document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));document.getElementById('v-'+b.dataset.v).classList.add('active')});
+function shiftWk(n){/* visual only */}
+renderCal();renderTeam();renderLead();
+</script></body></html>

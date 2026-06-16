@@ -1,0 +1,142 @@
+import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
+import { api } from "./client";
+import type {
+  User,
+  TeamListUser,
+  Project,
+  Entry,
+  EntryCreate,
+  EntryUpdate,
+  TeamBandwidthRow,
+  Rollup,
+} from "./types";
+
+// ── Queries ──
+
+export function useMe() {
+  return useQuery<User>({
+    queryKey: ["me"],
+    queryFn: () => api.get("/api/me").then((r) => r.data),
+    retry: false,
+  });
+}
+
+export function useTeamList() {
+  return useQuery<TeamListUser[]>({
+    queryKey: ["team-list"],
+    queryFn: () => api.get("/api/team-list").then((r) => r.data),
+  });
+}
+
+export function useUsers() {
+  return useQuery<User[]>({
+    queryKey: ["users"],
+    queryFn: () => api.get("/api/users").then((r) => r.data),
+  });
+}
+
+export function useProjects() {
+  return useQuery<Project[]>({
+    queryKey: ["projects"],
+    queryFn: () =>
+      api.get("/api/projects", { params: { active: true } }).then((r) => r.data),
+  });
+}
+
+export function useEntries(weekOf: string) {
+  return useQuery<Entry[]>({
+    queryKey: ["entries", weekOf],
+    queryFn: () =>
+      api.get("/api/entries", { params: { week_of: weekOf } }).then((r) => r.data),
+  });
+}
+
+export function useTeamBandwidth(weekOf: string) {
+  return useQuery<TeamBandwidthRow[]>({
+    queryKey: ["bandwidth", "team", weekOf],
+    queryFn: () =>
+      api
+        .get("/api/bandwidth/team", { params: { week_of: weekOf } })
+        .then((r) => r.data),
+  });
+}
+
+export function useRollup(weekOf: string) {
+  return useQuery<Rollup>({
+    queryKey: ["bandwidth", "rollup", weekOf],
+    queryFn: () =>
+      api
+        .get("/api/bandwidth/rollup", { params: { week_of: weekOf } })
+        .then((r) => r.data),
+  });
+}
+
+// ── Mutations ──
+
+export function useCreateEntry() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: (data: EntryCreate) =>
+      api.post<Entry>("/api/entries", data).then((r) => r.data),
+    onSuccess: () => {
+      qc.invalidateQueries({ queryKey: ["entries"] });
+      qc.invalidateQueries({ queryKey: ["bandwidth"] });
+    },
+  });
+}
+
+export function useUpdateEntry() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: ({ id, data }: { id: number; data: EntryUpdate }) =>
+      api.patch<Entry>(`/api/entries/${id}`, data).then((r) => r.data),
+    onSuccess: () => {
+      qc.invalidateQueries({ queryKey: ["entries"] });
+      qc.invalidateQueries({ queryKey: ["bandwidth"] });
+    },
+  });
+}
+
+export function useDeleteEntry() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: (id: number) =>
+      api.delete(`/api/entries/${id}`).then((r) => r.data),
+    onSuccess: () => {
+      qc.invalidateQueries({ queryKey: ["entries"] });
+      qc.invalidateQueries({ queryKey: ["bandwidth"] });
+    },
+  });
+}
+
+export function useSetCapacity() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: (data: { week_of: string; capacity_hours: number }) =>
+      api.put("/api/capacity", data).then((r) => r.data),
+    onSuccess: () => {
+      qc.invalidateQueries({ queryKey: ["bandwidth"] });
+    },
+  });
+}
+
+export function useSelectUser() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: (userId: number) =>
+      api.post("/auth/select", { user_id: userId }).then((r) => r.data),
+    onSuccess: () => {
+      qc.invalidateQueries({ queryKey: ["me"] });
+    },
+  });
+}
+
+export function useLogout() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: () => api.post("/auth/logout").then((r) => r.data),
+    onSuccess: () => {
+      qc.clear();
+    },
+  });
+}

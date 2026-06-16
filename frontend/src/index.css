@@ -1,3 +1,162 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+/* ── Design tokens (dark theme) ── */
+:root {
+  --bg: #0f1216;
+  --panel: #171b21;
+  --panel2: #1e242c;
+  --line: #2a313b;
+  --text: #e7ecf2;
+  --muted: #94a1b2;
+  --accent: #4f8cff;
+  --green: #2ecc71;
+  --amber: #f1c40f;
+  --red: #e74c3c;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+/* ── Shared form controls ── */
+.modal-input {
+  @apply w-full text-sm px-3 py-2 rounded-lg outline-none;
+  background: var(--panel2);
+  color: var(--text);
+  border: 1px solid var(--line);
+}
+.modal-input:focus {
+  border-color: var(--accent);
+}
+
+.btn-primary {
+  @apply px-4 py-2 rounded-lg text-sm font-medium transition-colors;
+  background: var(--accent);
+  color: #fff;
+}
+.btn-primary:hover {
+  filter: brightness(1.1);
+}
+
+.btn-danger {
+  @apply px-4 py-2 rounded-lg text-sm font-medium transition-colors;
+  background: var(--red);
+  color: #fff;
+}
+.btn-danger:hover {
+  filter: brightness(1.1);
+}
+
+.btn-ghost {
+  @apply px-4 py-2 rounded-lg text-sm font-medium transition-colors;
+  color: var(--muted);
+  background: transparent;
+}
+.btn-ghost:hover {
+  background: var(--panel2);
+  color: var(--text);
+}
+
+/* ── react-big-calendar dark-theme overrides ── */
+.rbc-calendar {
+  color: var(--text);
+  font-size: 0.8125rem;
+}
+
+.rbc-toolbar {
+  display: none;
+}
+
+.rbc-header {
+  background: var(--panel);
+  color: var(--muted);
+  border-color: var(--line) !important;
+  padding: 8px 4px;
+  font-weight: 500;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.rbc-header + .rbc-header {
+  border-left-color: var(--line) !important;
+}
+
+.rbc-time-view,
+.rbc-time-header,
+.rbc-time-content {
+  border-color: var(--line) !important;
+}
+
+.rbc-time-header-content {
+  border-left-color: var(--line) !important;
+}
+
+.rbc-time-gutter .rbc-label {
+  color: var(--muted);
+  font-size: 0.6875rem;
+  padding: 0 8px;
+}
+
+.rbc-timeslot-group {
+  border-bottom-color: var(--line) !important;
+  min-height: 48px;
+}
+
+.rbc-day-slot .rbc-time-slot {
+  border-top-color: transparent !important;
+}
+
+.rbc-today {
+  background: var(--panel2) !important;
+}
+
+.rbc-current-time-indicator {
+  background: var(--accent);
+  height: 2px;
+}
+
+.rbc-event {
+  padding: 2px 6px !important;
+}
+
+.rbc-event-label {
+  display: none;
+}
+
+.rbc-event-content {
+  font-size: 0.75rem;
+  font-weight: 500;
+}
+
+.rbc-allday-cell {
+  display: none;
+}
+
+.rbc-time-view .rbc-allday-cell + .rbc-time-content {
+  border-top: 1px solid var(--line);
+}
+
+.rbc-day-slot .rbc-events-container {
+  margin-right: 2px;
+}
+
+.rbc-slot-selection {
+  background: rgba(79, 140, 255, 0.2) !important;
+  border: 1px solid var(--accent) !important;
+}
+
+/* Hatched pattern for task events */
+.event-task {
+  background-image: repeating-linear-gradient(
+    45deg,
+    transparent,
+    transparent 3px,
+    rgba(255, 255, 255, 0.08) 3px,
+    rgba(255, 255, 255, 0.08) 6px
+  ) !important;
+}

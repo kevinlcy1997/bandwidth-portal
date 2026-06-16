@@ -1,0 +1,748 @@
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"/><title>2026-06-16 — Team Bandwidth Portal design</title><style>
+/* cspell:disable-file */
+/* webkit printing magic: print all background colors */
+html {
+	-webkit-print-color-adjust: exact;
+}
+* {
+	box-sizing: border-box;
+	-webkit-print-color-adjust: exact;
+}
+
+html,
+body {
+	margin: 0;
+	padding: 0;
+}
+@media only screen {
+	body {
+		margin: 2em auto;
+		max-width: 900px;
+		color: rgb(55, 53, 47);
+	}
+}
+
+body {
+	line-height: 1.5;
+	white-space: pre-wrap;
+}
+
+a,
+a.visited {
+	color: inherit;
+	text-decoration: underline;
+}
+
+.pdf-relative-link-path {
+	font-size: 80%;
+	color: #444;
+}
+
+h1,
+h2,
+h3 {
+	letter-spacing: -0.01em;
+	line-height: 1.2;
+	font-weight: 600;
+	margin-bottom: 0;
+}
+
+/* Override strong tags inside headings to maintain consistent weight */
+h1 strong,
+h2 strong,
+h3 strong {
+	font-weight: 600;
+}
+
+.page-title {
+	font-size: 2.5rem;
+	font-weight: 700;
+	margin-top: 0;
+	margin-bottom: 0.75em;
+}
+
+h1 {
+	font-size: 1.875rem;
+	margin-top: 1.875rem;
+}
+
+h2 {
+	font-size: 1.5rem;
+	margin-top: 1.5rem;
+}
+
+h3 {
+	font-size: 1.25rem;
+	margin-top: 1.25rem;
+}
+
+.source {
+	border: 1px solid #ddd;
+	border-radius: 3px;
+	padding: 1.5em;
+	word-break: break-all;
+}
+
+.callout {
+	border-radius: 10px;
+	padding: 1rem;
+}
+
+figure {
+	margin: 1.25em 0;
+	page-break-inside: avoid;
+}
+
+figcaption {
+	opacity: 0.5;
+	font-size: 85%;
+	margin-top: 0.5em;
+}
+
+mark {
+	background-color: transparent;
+}
+
+.indented {
+	padding-left: 1.5em;
+}
+
+hr {
+	background: transparent;
+	display: block;
+	width: 100%;
+	height: 1px;
+	visibility: visible;
+	border: none;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+img {
+	max-width: 100%;
+}
+
+@media only print {
+	img {
+		max-height: 100vh;
+		object-fit: contain;
+	}
+
+	table.collection-content {
+		width: 100%;
+		table-layout: fixed;
+	}
+
+	table.collection-content th,
+	table.collection-content td {
+		overflow-wrap: anywhere;
+	}
+
+	table.collection-content td > .user,
+	table.collection-content td > time {
+		white-space: pre-wrap;
+	}
+}
+
+@page {
+	margin: 1in;
+}
+
+.collection-content-wrapper {
+	overflow-x: auto;
+}
+
+@media only print {
+	.collection-content-wrapper {
+		overflow-x: visible;
+	}
+}
+
+.collection-content {
+	font-size: 0.875rem;
+}
+
+.collection-content td {
+	white-space: pre-wrap;
+	word-break: break-word;
+}
+
+.column-list {
+	display: flex;
+	gap: 46px;
+}
+
+.column {
+	min-width: 0;
+	overflow: hidden;
+}
+
+.column > *:first-child {
+	margin-top: 0;
+}
+
+.table_of_contents-item {
+	display: block;
+	font-size: 0.875rem;
+	line-height: 1.3;
+	padding: 0.125rem;
+}
+
+.table_of_contents-indent-1 {
+	margin-left: 1.5rem;
+}
+
+.table_of_contents-indent-2 {
+	margin-left: 3rem;
+}
+
+.table_of_contents-indent-3 {
+	margin-left: 4.5rem;
+}
+
+.table_of_contents-link {
+	text-decoration: none;
+	opacity: 0.7;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.18);
+}
+
+table,
+th,
+td {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+table {
+	border-collapse: collapse;
+	border-left: none;
+	border-right: none;
+}
+
+th,
+td {
+	font-weight: normal;
+	padding: 0.25em 0.5em;
+	line-height: 1.5;
+	min-height: 1.5em;
+	text-align: left;
+}
+
+th {
+	color: rgba(55, 53, 47, 0.6);
+}
+
+ol,
+ul {
+	margin: 0;
+	margin-block-start: 0.6em;
+	margin-block-end: 0.6em;
+}
+
+li > ol:first-child,
+li > ul:first-child {
+	margin-block-start: 0.6em;
+}
+
+ul > li {
+	list-style: disc;
+}
+
+ul.to-do-list {
+	padding-inline-start: 0;
+}
+
+ul.to-do-list > li {
+	list-style: none;
+}
+
+.to-do-children-checked {
+	text-decoration: line-through;
+	opacity: 0.375;
+}
+
+ul.toggle > li {
+	list-style: none;
+}
+
+ul {
+	padding-inline-start: 1.7em;
+}
+
+ul > li {
+	padding-left: 0.1em;
+}
+
+ol {
+	padding-inline-start: 1.6em;
+}
+
+ol.numbered-list.numbered-list-digits-2 {
+	padding-inline-start: 2em;
+}
+
+ol.numbered-list.numbered-list-digits-3plus {
+	padding-inline-start: 2.4em;
+}
+
+ol > li {
+	padding-left: 0.2em;
+}
+
+.mono ol {
+	padding-inline-start: 2em;
+}
+
+.mono ol > li {
+	text-indent: -0.4em;
+}
+
+.toggle {
+	padding-inline-start: 0em;
+	list-style-type: none;
+}
+
+/* Indent toggle children */
+.toggle > li > details {
+	padding-left: 1.7em;
+}
+
+.toggle > li > details > summary {
+	margin-left: -1.1em;
+}
+
+.selected-value {
+	display: inline-block;
+	padding: 0 0.5em;
+	background: rgba(206, 205, 202, 0.5);
+	border-radius: 3px;
+	margin-right: 0.5em;
+	margin-top: 0.3em;
+	margin-bottom: 0.3em;
+	white-space: nowrap;
+}
+
+.collection-title {
+	display: inline-block;
+	margin-right: 1em;
+}
+
+.page-description {
+	margin-bottom: 2em;
+}
+
+.simple-table {
+	margin-top: 1em;
+	font-size: 0.875rem;
+	empty-cells: show;
+}
+.simple-table td {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table th {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table-header-color {
+	background: rgb(247, 246, 243);
+	color: black;
+}
+.simple-table-header {
+	font-weight: 500;
+}
+
+time {
+	opacity: 0.5;
+}
+
+.icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	max-width: 1.2em;
+	max-height: 1.2em;
+	text-decoration: none;
+	vertical-align: text-bottom;
+	margin-right: 0.5em;
+}
+
+img.icon {
+	border-radius: 3px;
+}
+
+.callout img.notion-static-icon {
+	width: 1em;
+	height: 1em;
+}
+
+.callout p {
+	margin: 0;
+}
+
+.callout h1,
+.callout h2,
+.callout h3 {
+	margin: 0 0 0.6rem;
+}
+
+.user-icon {
+	width: 1.5em;
+	height: 1.5em;
+	border-radius: 100%;
+	margin-right: 0.5rem;
+}
+
+.user-icon-inner {
+	font-size: 0.8em;
+}
+
+.text-icon {
+	border: 1px solid #000;
+	text-align: center;
+}
+
+.page-cover-image {
+	display: block;
+	object-fit: cover;
+	width: 100%;
+	max-height: 30vh;
+}
+
+.page-header-icon {
+	font-size: 3rem;
+	margin-bottom: 1rem;
+}
+
+.page-header-icon-with-cover {
+	margin-top: -0.72em;
+	margin-left: 0.07em;
+}
+
+.page-header-icon img {
+	border-radius: 3px;
+}
+
+.link-to-page {
+	margin: 1em 0;
+	padding: 0;
+	border: none;
+	font-weight: 500;
+}
+
+p > .user {
+	opacity: 0.5;
+}
+
+td > .user,
+td > time {
+	white-space: nowrap;
+}
+
+input[type="checkbox"] {
+	transform: scale(1.5);
+	margin-right: 0.6em;
+	vertical-align: middle;
+}
+
+p {
+	margin-top: 0.5em;
+	margin-bottom: 0.5em;
+}
+
+.image {
+	border: none;
+	margin: 1.5em 0;
+	padding: 0;
+	border-radius: 0;
+	text-align: center;
+}
+
+.code,
+code {
+	background: rgba(135, 131, 120, 0.15);
+	border-radius: 3px;
+	padding: 0.2em 0.4em;
+	border-radius: 3px;
+	font-size: 85%;
+	tab-size: 2;
+}
+
+code {
+	color: #eb5757;
+}
+
+.code {
+	padding: 1.5em 1em;
+}
+
+.code-wrap {
+	white-space: pre-wrap;
+	word-break: break-all;
+}
+
+.code > code {
+	background: none;
+	padding: 0;
+	font-size: 100%;
+	color: inherit;
+}
+
+blockquote {
+	font-size: 1em;
+	margin: 1em 0;
+	padding-left: 1em;
+	border-left: 3px solid rgb(55, 53, 47);
+}
+
+blockquote.quote-large {
+	font-size: 1.25em;
+}
+
+.bookmark {
+	text-decoration: none;
+	max-height: 8em;
+	padding: 0;
+	display: flex;
+	width: 100%;
+	align-items: stretch;
+}
+
+.bookmark-title {
+	font-size: 0.85em;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	height: 1.75em;
+	white-space: nowrap;
+}
+
+.bookmark-text {
+	display: flex;
+	flex-direction: column;
+}
+
+.bookmark-info {
+	flex: 4 1 180px;
+	padding: 12px 14px 14px;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+}
+
+.bookmark-image {
+	width: 33%;
+	flex: 1 1 180px;
+	display: block;
+	position: relative;
+	object-fit: cover;
+	border-radius: 1px;
+}
+
+.bookmark-description {
+	color: rgba(55, 53, 47, 0.6);
+	font-size: 0.75em;
+	overflow: hidden;
+	max-height: 4.5em;
+	word-break: break-word;
+}
+
+.bookmark-href {
+	font-size: 0.75em;
+	margin-top: 0.25em;
+}
+
+.sans { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol"; }
+.code { font-family: "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace; }
+.serif { font-family: Lyon-Text, Georgia, ui-serif, serif; }
+.mono { font-family: iawriter-mono, Nitti, Menlo, Courier, monospace; }
+.pdf .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK JP'; }
+.pdf:lang(zh-CN) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK SC'; }
+.pdf:lang(zh-TW) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK TC'; }
+.pdf:lang(ko-KR) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK KR'; }
+.pdf .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.pdf .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK JP'; }
+.pdf:lang(zh-CN) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK SC'; }
+.pdf:lang(zh-TW) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK TC'; }
+.pdf:lang(ko-KR) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK KR'; }
+.pdf .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.highlight-default {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.highlight-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.highlight-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.highlight-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.highlight-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.highlight-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.highlight-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.highlight-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.highlight-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.highlight-default_background {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray_background {
+	background: rgba(42, 28, 0, 0.07);
+}
+.highlight-brown_background {
+	background: rgba(139, 46, 0, 0.086);
+}
+.highlight-orange_background {
+	background: rgba(224, 101, 1, 0.129);
+}
+.highlight-yellow_background {
+	background: rgba(211, 168, 0, 0.137);
+}
+.highlight-teal_background {
+	background: rgba(0, 100, 45, 0.09);
+}
+.highlight-blue_background {
+	background: rgba(0, 124, 215, 0.094);
+}
+.highlight-purple_background {
+	background: rgba(102, 0, 178, 0.078);
+}
+.highlight-pink_background {
+	background: rgba(197, 0, 93, 0.086);
+}
+.highlight-red_background {
+	background: rgba(223, 22, 0, 0.094);
+}
+.block-color-default {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.block-color-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.block-color-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.block-color-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.block-color-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.block-color-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.block-color-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.block-color-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.block-color-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.block-color-default_background {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray_background {
+	background: rgba(240, 239, 237, 1);
+}
+.block-color-brown_background {
+	background: rgba(245, 237, 233, 1);
+}
+.block-color-orange_background {
+	background: rgba(251, 235, 222, 1);
+}
+.block-color-yellow_background {
+	background: rgba(249, 243, 220, 1);
+}
+.block-color-teal_background {
+	background: rgba(232, 241, 236, 1);
+}
+.block-color-blue_background {
+	background: rgba(229, 242, 252, 1);
+}
+.block-color-purple_background {
+	background: rgba(243, 235, 249, 1);
+}
+.block-color-pink_background {
+	background: rgba(250, 233, 241, 1);
+}
+.block-color-red_background {
+	background: rgba(252, 233, 231, 1);
+}
+.select-value-color-default { background-color: rgba(42, 28, 0, 0.07); }
+.select-value-color-gray { background-color: rgba(28, 19, 1, 0.11); }
+.select-value-color-brown { background-color: rgba(127, 51, 0, 0.156); }
+.select-value-color-orange { background-color: rgba(196, 88, 0, 0.203); }
+.select-value-color-yellow { background-color: rgba(209, 156, 0, 0.282); }
+.select-value-color-green { background-color: rgba(0, 96, 38, 0.156); }
+.select-value-color-blue { background-color: rgba(0, 118, 217, 0.203); }
+.select-value-color-purple { background-color: rgba(92, 0, 163, 0.141); }
+.select-value-color-pink { background-color: rgba(183, 0, 78, 0.152); }
+.select-value-color-red { background-color: rgba(206, 24, 0, 0.164); }
+
+.checkbox {
+	display: inline-flex;
+	vertical-align: text-bottom;
+	width: 16;
+	height: 16;
+	background-size: 16px;
+	margin-left: 2px;
+	margin-right: 5px;
+}
+
+.checkbox-on {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20width%3D%2216%22%20height%3D%2216%22%20fill%3D%22%2358A9D7%22%2F%3E%0A%3Cpath%20d%3D%22M6.71429%2012.2852L14%204.9995L12.7143%203.71436L6.71429%209.71378L3.28571%206.2831L2%207.57092L6.71429%2012.2852Z%22%20fill%3D%22white%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+
+.checkbox-off {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20x%3D%220.75%22%20y%3D%220.75%22%20width%3D%2214.5%22%20height%3D%2214.5%22%20fill%3D%22white%22%20stroke%3D%22%2336352F%22%20stroke-width%3D%221.5%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+	
+</style></head><body><article id="24c8b282-0127-4eca-9bc3-301be5533ec6" class="page sans"><header><div class="page-header-icon undefined"><span class="icon">📊</span></div><h1 class="page-title" dir="auto">2026-06-16 — Team Bandwidth Portal design</h1><p class="page-description" dir="auto"></p></header><div class="page-body"><div style="display:contents" dir="ltr"><figure class="block-color-blue_background callout" style="white-space:pre-wrap;display:flex" id="c7ab64e4-f6b6-428a-b96b-4e3e266fbab3"><div style="font-size:1.5em"><span class="icon">📊</span></div><div style="width:100%"><div style="display:contents" dir="auto"><p id="c7b72042-b6be-4f4e-a247-6310d6ae80da" class=""><strong>Approved design spec.</strong> A pro-code (FastAPI + React) internal portal where a small team logs their weekly pipeline (meetings + task estimates) and a dashboard shows real-time bandwidth and a leadership roll-up. Outcome focus: <strong>Visibility + Reporting</strong>.</p></div></div></figure></div><div style="display:contents" dir="auto"><h2 id="35f4f171-7c25-4df6-ad11-ebcbdff674ab" class="">Glossary</h2></div><div style="display:contents" dir="ltr"><table id="f1cb2923-b36a-43d0-b4d1-19405d8d7cbc" class="simple-table"><thead class="simple-table-header"><div style="display:contents" dir="ltr"><tr id="9a5544dd-42ba-4e66-9a1a-000d839bf7a2"><th id="|{K\" class="simple-table-header-color simple-table-header"><strong>Term</strong></th><th id="HhMR" class="simple-table-header-color simple-table-header"><strong>Meaning</strong></th></tr></div></thead><tbody><div style="display:contents" dir="ltr"><tr id="891f9120-e157-48f5-8ccc-a452ab4f0736"><td id="|{K\" class="">MVP (Minimum Viable Product)</td><td id="HhMR" class="">Smallest version that delivers real value and validates adoption</td></tr></div><div style="display:contents" dir="ltr"><tr id="1b6bfeb2-552e-4622-8620-bb13562091e5"><td id="|{K\" class="">SPA (Single-Page Application)</td><td id="HhMR" class="">Browser app that loads once and updates views via JavaScript</td></tr></div><div style="display:contents" dir="ltr"><tr id="e2fa26c8-6b21-481a-80d3-1525d8c421df"><td id="|{K\" class="">API (Application Programming Interface)</td><td id="HhMR" class="">The backend&#x27;s JSON endpoints the frontend calls</td></tr></div><div style="display:contents" dir="ltr"><tr id="7c975375-b715-430a-95a2-596f1a960b81"><td id="|{K\" class="">ORM (Object-Relational Mapping)</td><td id="HhMR" class="">Library that maps database rows to code objects (SQLModel/SQLAlchemy)</td></tr></div><div style="display:contents" dir="ltr"><tr id="65b0c25d-9c63-4d6e-848c-f5ad5c8a2919"><td id="|{K\" class="">OAuth</td><td id="HhMR" class="">Delegated sign-in standard (e.g. &quot;Sign in with Google&quot;)</td></tr></div><div style="display:contents" dir="ltr"><tr id="76193ff7-14fc-4ec7-ab6e-63a212dfc447"><td id="|{K\" class="">Utilization</td><td id="HhMR" class="">Committed hours ÷ available capacity, as a %</td></tr></div><div style="display:contents" dir="ltr"><tr id="e931cd1e-3de9-4b37-a23c-e16f8b0b3f90"><td id="|{K\" class="">RAG status</td><td id="HhMR" class="">Red / Amber / Green health indicator</td></tr></div><div style="display:contents" dir="ltr"><tr id="2a351d1f-807f-4261-9472-737a6a6639cc"><td id="|{K\" class="">YAGNI (You Aren&#x27;t Gonna Need It)</td><td id="HhMR" class="">Cut features that aren&#x27;t actually required for the MVP</td></tr></div></tbody></table></div><div style="display:contents" dir="auto"><h2 id="23bb123a-5837-401d-a28b-6661d951c5fd" class="">1. Problem &amp; goals</h2></div><div style="display:contents" dir="auto"><p id="5fecda51-59c2-4abf-a761-4303b69ffe4e" class="">A small delivery team (~5–10 people) juggles multiple client engagements with no shared view of who is overloaded vs. free. This makes task coordination and leadership reporting ad-hoc.</p></div><div style="display:contents" dir="auto"><p id="aa3a36b4-4bbd-4b53-9b34-3e88935f40c2" class=""><strong>Primary outcomes (agreed):</strong></p></div><div style="display:contents" dir="auto"><ul id="cad5167f-76ea-4a34-a9ff-dbf4529268ea" class="bulleted-list"><li style="list-style-type:disc"><strong>Visibility</strong> — see who is over/under capacity at a glance.</li></ul></div><div style="display:contents" dir="auto"><ul id="ea132c08-3372-409d-a71c-1e03d90627fb" class="bulleted-list"><li style="list-style-type:disc"><strong>Reporting</strong> — roll committed time up to leadership by client/engagement.</li></ul></div><div style="display:contents" dir="auto"><p id="7d8759bb-d17a-4203-abcc-bad0b828d341" class=""><strong>Success criteria:</strong></p></div><div style="display:contents" dir="auto"><ul id="d05d4f19-ae5f-4eba-9e89-c9bf7060ff33" class="bulleted-list"><li style="list-style-type:disc">A team member can log a full week of meetings + task estimates in <strong>under 3 minutes</strong>.</li></ul></div><div style="display:contents" dir="auto"><ul id="f645e806-c315-4238-910c-82a6908d12e0" class="bulleted-list"><li style="list-style-type:disc">The dashboard shows current-week utilization per person, updating immediately on save.</li></ul></div><div style="display:contents" dir="auto"><ul id="d83f9fc2-8dee-4b58-8b1e-c082151df7f5" class="bulleted-list"><li style="list-style-type:disc">Leadership can read (and export) committed hours by client for any week.</li></ul></div><div style="display:contents" dir="auto"><ul id="c26b6aa1-361d-439f-aed7-dcce23580e0c" class="bulleted-list"><li style="list-style-type:disc">The team actually keeps it current for <strong>≥3 consecutive weeks</strong> (the real adoption test).</li></ul></div><div style="display:contents" dir="auto"><h2 id="7207d9f4-263a-4062-807f-0679239d73a8" class="">2. Scope</h2></div><div style="display:contents" dir="auto"><p id="cc61fddf-75bc-4fc2-814e-4a0b972ba3f7" class=""><strong>In (MVP):</strong></p></div><div style="display:contents" dir="auto"><ul id="1e611e22-7980-4eca-a78a-55017075151e" class="bulleted-list"><li style="list-style-type:disc">Manual entry of meetings + task estimates on a weekly calendar.</li></ul></div><div style="display:contents" dir="auto"><ul id="4c752b3f-fb7a-4f8e-a5e4-a8bfe150e793" class="bulleted-list"><li style="list-style-type:disc">Per-person editable weekly capacity (default 40h).</li></ul></div><div style="display:contents" dir="auto"><ul id="15bfce92-f778-439a-a8c2-5171ce060dda" class="bulleted-list"><li style="list-style-type:disc">Three screens: My Week, Team Bandwidth, Leadership Roll-up.</li></ul></div><div style="display:contents" dir="auto"><ul id="f42cf22d-094b-4afb-b4e2-edbc23ecc3c2" class="bulleted-list"><li style="list-style-type:disc">CSV export of the weekly roll-up.</li></ul></div><div style="display:contents" dir="auto"><p id="4d694aed-939b-4a9a-9ef0-b0a6bba8663e" class=""><strong>Out (Phase 2+):</strong></p></div><div style="display:contents" dir="auto"><ul id="9bf6773a-3ec5-47bf-bbc2-92f1f8e5d9eb" class="bulleted-list"><li style="list-style-type:disc">Google Calendar auto-sync (eliminate double entry).</li></ul></div><div style="display:contents" dir="auto"><ul id="fdc49631-3a8c-4377-a886-5c1f953cf756" class="bulleted-list"><li style="list-style-type:disc">Active task assignment / auto-rebalancing.</li></ul></div><div style="display:contents" dir="auto"><ul id="77cb7255-1023-4758-9225-5b3448abd34c" class="bulleted-list"><li style="list-style-type:disc">Historical trend charts, notifications, role hierarchy, SSO, mobile-native.</li></ul></div><div style="display:contents" dir="auto"><h2 id="167a77fb-c4ec-48e1-8515-98e89cba1d51" class="">3. Architecture &amp; stack</h2></div><div style="display:contents" dir="ltr"><table id="8600d1b1-5cc9-4061-8b53-f57886102ae7" class="simple-table"><thead class="simple-table-header"><div style="display:contents" dir="ltr"><tr id="e30ef149-0517-4423-872f-9c5f33db46bd"><th id="VK;j" class="simple-table-header-color simple-table-header"><strong>Layer</strong></th><th id="I~VP" class="simple-table-header-color simple-table-header"><strong>Choice</strong></th><th id="Ud_h" class="simple-table-header-color simple-table-header"><strong>Why</strong></th></tr></div></thead><tbody><div style="display:contents" dir="ltr"><tr id="77cf6dce-9f99-4dcd-a3a9-554f94b29d66"><td id="VK;j" class="">Frontend</td><td id="I~VP" class="">React + Vite + TypeScript; shadcn/ui or Mantine; a calendar lib (react-big-calendar / FullCalendar); Recharts</td><td id="Ud_h" class="">Fast DX; charts and calendar grid come nearly free</td></tr></div><div style="display:contents" dir="ltr"><tr id="b1e8df2e-c331-4921-b025-35203f86a7ec"><td id="VK;j" class="">Backend</td><td id="I~VP" class="">FastAPI (Python), Pydantic, SQLModel/SQLAlchemy</td><td id="Ud_h" class="">Your wheelhouse; auto-generated OpenAPI = free API contract</td></tr></div><div style="display:contents" dir="ltr"><tr id="4e815ca3-b76d-424a-b00d-e0e1810886de"><td id="VK;j" class="">Database</td><td id="I~VP" class="">PostgreSQL (SQLite for local dev)</td><td id="Ud_h" class="">Proper date/aggregation queries for weekly utilization</td></tr></div><div style="display:contents" dir="ltr"><tr id="ca3522cb-1b70-4725-a359-8cd333b0cc61"><td id="VK;j" class="">Auth</td><td id="I~VP" class="">Google OAuth or email magic-link</td><td id="Ud_h" class="">No identity system to build for ~10 trusted users</td></tr></div><div style="display:contents" dir="ltr"><tr id="1cb6506d-30c0-44f3-858d-3e07df25b0ee"><td id="VK;j" class="">Hosting</td><td id="I~VP" class="">Railway / Render / <a href="http://Fly.io">Fly.io</a>  • managed Postgres</td><td id="Ud_h" class="">One-click deploy, free tier, no DevOps rabbit hole</td></tr></div></tbody></table></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2c75e856-93e7-4f92-b27b-26b6c5d000a5" class="code code-wrap"><code class="language-mermaid" style="white-space:pre-wrap;word-break:break-all">flowchart LR
+  U[&quot;Team member (browser)&quot;] --&gt; FE[&quot;React + Vite SPA&quot;]
+  FE --&gt;|&quot;JSON / REST&quot;| API[&quot;FastAPI backend&quot;]
+  API --&gt; DB[(&quot;PostgreSQL&quot;)]
+  API --&gt; AUTH[&quot;Auth: Google OAuth / magic-link&quot;]
+  CAL[&quot;Google Calendar sync (Phase 2)&quot;] -.-&gt; API</code></pre></div><div style="display:contents" dir="auto"><h2 id="a16d2643-0c47-42dd-8d3a-99d81b57a671" class="">4. Data model</h2></div><div style="display:contents" dir="ltr"><table id="d9aa5d84-9571-4296-92d2-e3472f42d8df" class="simple-table"><thead class="simple-table-header"><div style="display:contents" dir="ltr"><tr id="05dcd94b-2646-4892-ad0b-1a72362a5c88"><th id="zIiW" class="simple-table-header-color simple-table-header"><strong>Entity</strong></th><th id="sLoO" class="simple-table-header-color simple-table-header"><strong>Key fields</strong></th><th id="_=[j" class="simple-table-header-color simple-table-header"><strong>Purpose</strong></th></tr></div></thead><tbody><div style="display:contents" dir="ltr"><tr id="4c9a1029-5779-4577-be4c-55ee954eecb6"><td id="zIiW" class="">User</td><td id="sLoO" class="">id, name, email, weekly_capacity_hours (default 40)</td><td id="_=[j" class="">The denominator for utilization</td></tr></div><div style="display:contents" dir="ltr"><tr id="5ea4de32-aff1-42e7-99d0-27121b5a9c45"><td id="zIiW" class="">Project</td><td id="sLoO" class="">id, name, client, color, active</td><td id="_=[j" class="">Groups entries; powers the leadership roll-up</td></tr></div><div style="display:contents" dir="ltr"><tr id="4e12fbd7-fae8-4f5c-96b8-41b1ecd4588e"><td id="zIiW" class="">Entry</td><td id="sLoO" class="">id, user_id, project_id, type (meeting / task), title, start, end (or estimated_hours), week_of</td><td id="_=[j" class="">One calendar block = committed time</td></tr></div></tbody></table></div><div style="display:contents" dir="auto"><p id="df4c54d4-e257-4fac-8886-3232473039b5" class=""><strong>Capacity &amp; utilization logic:</strong></p></div><div style="display:contents" dir="auto"><ul id="5b29d36a-cfc5-4418-8b06-22f363334e84" class="bulleted-list"><li style="list-style-type:disc"><code>committed(user, week) = Σ entry hours for that user in that week</code></li></ul></div><div style="display:contents" dir="auto"><ul id="a24193c4-1e94-4715-a164-3bff429c3278" class="bulleted-list"><li style="list-style-type:disc"><code>utilization% = committed ÷ user.weekly_capacity_hours</code></li></ul></div><div style="display:contents" dir="auto"><ul id="15bb4869-5b31-4d41-8c20-a0070bb8be0e" class="bulleted-list"><li style="list-style-type:disc">RAG bands: <strong>Green &lt; 80%</strong>, <strong>Amber 80–100%</strong>, <strong>Red &gt; 100%</strong>.</li></ul></div><div style="display:contents" dir="auto"><ul id="2fbd2256-b22e-4855-b52e-fdc9d1e387e2" class="bulleted-list"><li style="list-style-type:disc">Capacity is <strong>editable per person per week</strong> (handles leave, part-allocation, non-billable time); defaults to 40h.</li></ul></div><div style="display:contents" dir="auto"><p id="0a3ac33f-4c32-477e-a116-96f652fbc0e7" class=""><strong>&quot;Realtime&quot; semantics:</strong> for a team this size, no websockets. The dashboard re-fetches <strong>on open and on window focus</strong>, and saving an entry updates the view immediately. This feels live without streaming complexity.</p></div><div style="display:contents" dir="auto"><h2 id="f0c080ae-dfb4-4728-b203-1a7070cc733b" class="">5. Screens</h2></div><div style="display:contents" dir="auto"><ol type="1" id="17acf8ea-9ab1-4e65-b027-ebd2dbdf3a6d" class="numbered-list" start="1"><li><strong>My Week</strong> — week calendar grid; click-drag a slot to add a block (type, title, project, hours); a live &quot;32h / 40h (80%)&quot; meter at the top; week switcher.</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="dec31030-e6ec-4748-b0e5-2cb63f1d5379" class="numbered-list" start="2"><li><strong>Team Bandwidth</strong> — one utilization bar per person for the selected week (RAG colored), sorted by most-loaded; click a person to expand their per-project breakdown.</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="4067f30c-3d75-4ca7-96c6-29a15a9f6155" class="numbered-list" start="3"><li><strong>Leadership Roll-up</strong> — same week grouped by client/engagement: committed hours + headcount per engagement, a team-capacity summary, and CSV export.</li></ol></div><div style="display:contents" dir="auto"><p id="0c99dfc7-2e82-4854-8603-1fdfc9ba976b" class="">Navigation: single top bar, three tabs. No nested menus.</p></div><div style="display:contents" dir="auto"><h2 id="23ab5ced-6c45-4991-806a-3e427ab05f42" class="">6. Interactive mockup</h2></div><div style="display:contents" dir="ltr"><figure id="60bd15b3-63a9-45b4-ac6d-121f9c2700e3"><div class="source"><a href="bandwidth-portal-mockup.html">attachment:f1ddc077-3a29-4e72-8d3c-65066482073e:bandwidth-portal-mockup.html</a></div><figcaption>Team Bandwidth Portal — interactive HTML mockup (sample data)</figcaption></figure></div><div style="display:contents" dir="auto"><h2 id="53e169c7-9083-4e6a-96d9-64ba6b2ee822" class="">7. Edge cases &amp; error handling</h2></div><div style="display:contents" dir="auto"><ul id="11ea4117-d28f-40a9-ba3c-8e2388f58a2a" class="bulleted-list"><li style="list-style-type:disc"><strong>Over-allocation (&gt;100%)</strong>: allowed and shown red — it&#x27;s a <em>signal</em>, not an error to block.</li></ul></div><div style="display:contents" dir="auto"><ul id="92038db2-282f-4255-9060-1c73a4d2b910" class="bulleted-list"><li style="list-style-type:disc"><strong>Overlapping blocks</strong>: permitted (you can be double-booked); both count toward committed hours; surface a subtle overlap warning on My Week.</li></ul></div><div style="display:contents" dir="auto"><ul id="9b59ceef-962f-4930-8d10-fc74f9545f1e" class="bulleted-list"><li style="list-style-type:disc"><strong>No entries for a week</strong>: person shows 0% (not missing) so leadership sees who hasn&#x27;t logged yet.</li></ul></div><div style="display:contents" dir="auto"><ul id="523514de-f980-4138-a4cc-870f75fc4c37" class="bulleted-list"><li style="list-style-type:disc"><strong>Zero/blank capacity</strong>: guard against divide-by-zero; treat as &quot;unavailable&quot; rather than infinite utilization.</li></ul></div><div style="display:contents" dir="auto"><ul id="9dedbaea-cf7a-40f1-8bfc-72477dc64c4c" class="bulleted-list"><li style="list-style-type:disc"><strong>Deleted project with existing entries</strong>: soft-delete (active=false) so historical roll-ups stay intact.</li></ul></div><div style="display:contents" dir="auto"><ul id="5758c9b7-4a00-4d78-ba61-d032b05bd541" class="bulleted-list"><li style="list-style-type:disc"><strong>Concurrent edits</strong>: last-write-wins per entry is fine at this scale.</li></ul></div><div style="display:contents" dir="auto"><ul id="9ef1c5dd-e4ec-4753-9f3c-51807afe89d1" class="bulleted-list"><li style="list-style-type:disc"><strong>Validation</strong>: hours &gt; 0; title required; end &gt; start.</li></ul></div><div style="display:contents" dir="auto"><h2 id="d0b19263-6278-4e0c-8770-c7566a4c77a3" class="">8. Testing</h2></div><div style="display:contents" dir="auto"><ul id="1687e152-c913-4790-ae4c-64bc390abac0" class="bulleted-list"><li style="list-style-type:disc"><strong>Backend unit tests</strong> (pytest): utilization math, RAG banding, week boundary logic, capacity edge cases (zero/blank), roll-up aggregation by client.</li></ul></div><div style="display:contents" dir="auto"><ul id="6307b221-d0da-4f6f-ae97-4b58688237e2" class="bulleted-list"><li style="list-style-type:disc"><strong>API tests</strong>: CRUD on entries; auth-guarded endpoints; CSV export shape.</li></ul></div><div style="display:contents" dir="auto"><ul id="f20ed2a1-8933-4f62-8bc9-9f1ff87bdcb2" class="bulleted-list"><li style="list-style-type:disc"><strong>Frontend</strong>: component tests for the meter and team bars; one end-to-end happy path (add block → meter updates → appears in team + leadership views).</li></ul></div><div style="display:contents" dir="auto"><ul id="2822ce4b-fbf1-4803-8a6f-bead272ff3ac" class="bulleted-list"><li style="list-style-type:disc"><strong>Golden fixtures</strong>: a sample week with known totals so the roll-up numbers are verifiable.</li></ul></div><div style="display:contents" dir="auto"><h2 id="dd9dfce4-274c-4381-b066-349f72f153a8" class="">9. Phasing</h2></div><div style="display:contents" dir="auto"><ul id="54cd9396-6d17-48d8-a620-dd36cb07bbf1" class="bulleted-list"><li style="list-style-type:disc"><strong>Phase 1 (MVP):</strong> everything in scope above — manual entry, 3 screens, CSV export, deployed for the team.</li></ul></div><div style="display:contents" dir="auto"><ul id="3a5afa8a-137c-4253-8eb8-99c29fdbe7ab" class="bulleted-list"><li style="list-style-type:disc"><strong>Phase 2:</strong> Google Calendar sync (kill double-entry), historical trends, notifications/nudges to keep entries fresh.</li></ul></div><div style="display:contents" dir="auto"><ul id="de2ab827-5915-4b0c-9708-4ed735bfa7be" class="bulleted-list"><li style="list-style-type:disc"><strong>Phase 3:</strong> active task assignment / rebalancing, org-wide scale + role hierarchy + SSO.</li></ul></div><div style="display:contents" dir="auto"><h2 id="a767fc9a-ed15-4d27-8a7b-119bf2f36e01" class="">10. Open items to confirm</h2></div><div style="display:contents" dir="auto"><ul id="8dd99acf-7ae2-4962-a51d-d040cd2ef926" class="bulleted-list"><li style="list-style-type:disc">Auth choice: Google OAuth vs. magic-link.</li></ul></div><div style="display:contents" dir="auto"><ul id="ff381786-8404-40a8-9fdf-4d3d21819a63" class="bulleted-list"><li style="list-style-type:disc">Hosting target preference (Railway / Render / <a href="http://Fly.io">Fly.io</a>).</li></ul></div><div style="display:contents" dir="auto"><ul id="309da530-f066-43aa-8170-3a132858c00d" class="bulleted-list"><li style="list-style-type:disc">Whether &quot;task estimate&quot; blocks need a time-of-day or just a weekly hour bucket.</li></ul></div></div></article><span class="sans" style="font-size:14px;padding-top:2em"></span></body></html>
