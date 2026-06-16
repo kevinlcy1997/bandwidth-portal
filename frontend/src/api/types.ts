@@ -43,6 +43,7 @@ export interface EntryUpdate {
 export interface TeamBandwidthRow {
   user_id: string;
   name: string;
+  email: string;
   role: string;
   committed_hours: number;
   capacity_hours: number;

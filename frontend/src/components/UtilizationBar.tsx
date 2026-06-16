@@ -27,16 +27,14 @@ export default function UtilizationBar({ row }: UtilizationBarProps) {
           <ChevronRight size={14} color="var(--muted)" />
         )}
 
-        {/* Name + Role */}
-        <div className="w-36 shrink-0 truncate">
+        {/* Name + Role + Email */}
+        <div className="w-44 shrink-0 truncate">
           <span className="text-sm font-medium" style={{ color: "var(--text)" }}>
             {row.name}
           </span>
-          {row.role && (
-            <span className="block text-xs" style={{ color: "var(--muted)" }}>
-              {row.role}
-            </span>
-          )}
+          <span className="block text-xs truncate" style={{ color: "var(--muted)" }}>
+            {[row.role, row.email].filter(Boolean).join(" · ")}
+          </span>
         </div>
 
         {/* Bar */}
