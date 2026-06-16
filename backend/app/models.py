@@ -1,4 +1,5 @@
 from datetime import date, datetime
+from typing import Optional
 from uuid import uuid4
 
 from sqlmodel import Field, SQLModel
@@ -9,6 +10,7 @@ class User(SQLModel, table=True):
     email: str = Field(unique=True, index=True)
     name: str
     role: str = ""
+    password_hash: Optional[str] = None
     is_active: bool = True
     created_at: datetime = Field(default_factory=datetime.utcnow)
 

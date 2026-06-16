@@ -2,7 +2,6 @@ import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { api } from "./client";
 import type {
   User,
-  TeamListUser,
   Project,
   Entry,
   EntryCreate,
@@ -21,12 +20,7 @@ export function useMe() {
   });
 }
 
-export function useTeamList() {
-  return useQuery<TeamListUser[]>({
-    queryKey: ["team-list"],
-    queryFn: () => api.get("/api/team-list").then((r) => r.data),
-  });
-}
+// useTeamList removed — users self-register now
 
 export function useUsers() {
   return useQuery<User[]>({
@@ -120,11 +114,22 @@ export function useSetCapacity() {
   });
 }
 
-export function useSelectUser() {
+export function useRegister() {
   const qc = useQueryClient();
   return useMutation({
-    mutationFn: (userId: string) =>
-      api.post("/auth/select", { user_id: userId }).then((r) => r.data),
+    mutationFn: (data: { name: string; email: string; password: string }) =>
+      api.post("/auth/register", data).then((r) => r.data),
+    onSuccess: () => {
+      qc.invalidateQueries({ queryKey: ["me"] });
+    },
+  });
+}
+
+export function useLogin() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: (data: { email: string; password: string }) =>
+      api.post("/auth/login", data).then((r) => r.data),
     onSuccess: () => {
       qc.invalidateQueries({ queryKey: ["me"] });
     },

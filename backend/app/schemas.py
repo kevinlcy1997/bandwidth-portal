@@ -29,3 +29,14 @@ class ProjectCreate(BaseModel):
 class CapacityPut(BaseModel):
     week_of: date
     capacity_hours: float
+
+
+class RegisterBody(BaseModel):
+    name: str
+    email: str
+    password: str
+
+
+class LoginBody(BaseModel):
+    email: str
+    password: str

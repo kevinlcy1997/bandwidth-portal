@@ -166,20 +166,12 @@ def test_unauthorized_returns_401(client, session):
     assert resp.status_code == 401
 
 
-def test_team_list_is_public(client, session):
-    _seed(session)
-    resp = client.get("/api/team-list")
-    assert resp.status_code == 200
-    data = resp.json()
-    assert len(data) == 1
-    assert data[0]["name"] == "Alice"
-
-
-def test_auth_select_and_logout(client, session):
-    _seed(session)
-    resp = client.post("/auth/select", json={"user_id": "u1"})
-    assert resp.status_code == 200
-    assert resp.json() == {"ok": True}
+def test_register_and_logout(client, session):
+    resp = client.post(
+        "/auth/register",
+        json={"name": "Alice", "email": "alice@test.com", "password": "secret123"},
+    )
+    assert resp.status_code == 201
     assert settings.cookie_name in resp.cookies
 
     resp2 = client.post("/auth/logout")

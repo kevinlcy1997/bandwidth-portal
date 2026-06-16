@@ -5,12 +5,6 @@ export interface User {
   role: string;
 }
 
-export interface TeamListUser {
-  id: string;
-  name: string;
-  role: string;
-}
-
 export interface Project {
   id: string;
   name: string;
