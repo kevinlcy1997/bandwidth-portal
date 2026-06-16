@@ -31,6 +31,12 @@ class CapacityPut(BaseModel):
     capacity_hours: float
 
 
+class AddTeammateBody(BaseModel):
+    name: str
+    email: str
+    role: str = ""
+
+
 class RegisterBody(BaseModel):
     name: str
     email: str

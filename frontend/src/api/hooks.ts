@@ -114,6 +114,18 @@ export function useSetCapacity() {
   });
 }
 
+export function useAddTeammate() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: (data: { name: string; email: string; role: string }) =>
+      api.post("/api/users", data).then((r) => r.data),
+    onSuccess: () => {
+      qc.invalidateQueries({ queryKey: ["users"] });
+      qc.invalidateQueries({ queryKey: ["bandwidth"] });
+    },
+  });
+}
+
 export function useRegister() {
   const qc = useQueryClient();
   return useMutation({
